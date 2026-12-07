@@ -26,3 +26,25 @@ Nikhitha O M
 
 ## Chatbot demo
 ![University Query AI Chatbot](chatbot-demo.png)
+
+## Installation and Setup
+
+1. Clone the repository:
+
+   git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+
+2. Navigate to the project folder:
+
+   cd University-Query-AI-Chatbot
+
+3. Install the required dependencies:
+
+   pip install -r requirements.txt
+
+4. Run the Flask application:
+
+   python app.py
+
+5. Open the following URL in your browser:
+
+   http://127.0.0.1:5000
