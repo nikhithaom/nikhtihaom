@@ -1,1 +1,106 @@
-
+<!DOCTYPE html>
+<html>
+<head>
+<title>NLP Assistant Chatbot</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="chat-container">
+<div class="chat-header">
+University Assistant Chatbot
+</div>
+<div id="messages" class="chat-messages"></div>
+<div class="chat-input">
+<input id="userInput" type="text" placeholder="Type your message..." autocomplete="off">
+<button onclick="sendMessage()">Send</button>
+</div>
+</div>
+<script>
+const inputBox = document.getElementById("userInput")
+inputBox.addEventListener("keypress", function(event){
+if(event.key === "Enter"){
+event.preventDefault()
+sendMessage()
+}
+})
+function showWelcome(){
+let messages = document.getElementById("messages")
+let now = new Date()
+let time = now.getHours() + ":" + String(now.getMinutes()).padStart(2,'0')
+let welcomeMessage = `
+<div class="chat-row">
+<div class="avatar bot-avatar">B</div>
+<div class="message bot-message">
+Hello! 👋 Welcome to the University Assistant Chatbot.  
+How can I help you today?
+</div>
+</div>
+<div class="time">${time}</div>
+`
+messages.innerHTML += welcomeMessage
+}
+window.onload = showWelcome
+function getTime(){
+let now = new Date()
+return now.getHours() + ":" + String(now.getMinutes()).padStart(2,'0')
+}
+function sendMessage(){
+let input = inputBox.value.trim()
+if(input === "") return
+let messages = document.getElementById("messages")
+let time = getTime()
+/* USER MESSAGE */
+let userMessage = `
+<div class="chat-row user-row">
+<div class="message user-message">
+${input}
+</div>
+<div class="avatar user-avatar">U</div>
+</div>
+<div class="time user-time">${time}</div>
+`
+messages.innerHTML += userMessage
+inputBox.value=""
+messages.scrollTop = messages.scrollHeight
+/* BOT TYPING */
+let typing = document.createElement("div")
+typing.id="typing"
+typing.innerHTML=`
+<div class="chat-row">
+<div class="avatar bot-avatar">B</div>
+<div class="message bot-message typing">
+<div class="dot"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+</div>
+</div>
+`
+messages.appendChild(typing)
+messages.scrollTop = messages.scrollHeight
+fetch("/get",{
+method:"POST",
+headers:{
+"Content-Type":"application/x-www-form-urlencoded"
+},
+body:"message="+input
+})
+.then(response=>response.json())
+.then(data=>{
+document.getElementById("typing").remove()
+let time = getTime()
+let botMessage = `
+<div class="chat-row">
+<div class="avatar bot-avatar">B</div>
+<div class="message bot-message">
+${data.reply}
+</div>
+</div>
+<div class="time">${time}</div>
+`
+messages.innerHTML += botMessage
+messages.scrollTop = messages.scrollHeight
+})
+}
+</script>
+</body>
+</html>
