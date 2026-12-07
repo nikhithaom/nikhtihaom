@@ -23,3 +23,6 @@ This project demonstrates the application of Natural Language Processing and Dee
 
 ## Author
 Nikhitha O M
+
+## Chatbot demo
+![University Query AI Chatbot](chatbot-demo.png)
