@@ -31,11 +31,11 @@ Nikhitha O M
 
 1. Clone the repository:
 
-   git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+   git clone https://github.com/nikhithaom/nikhithaom.git
 
 2. Navigate to the project folder:
 
-   cd University-Query-AI-Chatbot
+   cd nikhithaom/University-Query-AI-Chatbot
 
 3. Install the required dependencies:
 
